@@ -1,4 +1,4 @@
 source: WyattAu/spec-standards
 rev: ec07479
 vendored: [references/SPEC-CORE.md, references/DOC-STYLE.md, scripts/doc-lint.sh, scripts/spec-audit.py]
-rebuilt: "2026-12-07T09:42:55Z by build.sh"
+rebuilt: "2026-12-07T09:44:54Z by build.sh"
