@@ -19,7 +19,7 @@ Changes to either canon require an ADR, like any other change here.
 | # | Invariant | Why |
 |---|---|---|
 | 1 | **Scripts are canonical; CI is a mirror.** `scripts/*` do the work; CI runs exactly those scripts. No CI-only steps. | "pipeline is the contract"; local green ⇒ CI green |
-| 2 | **Thin `Makefile` wrapper** over scripts with the same verbs everywhere (`build test lint fmt fmt-check coverage contract ci`). | muscle memory across languages |
+| 2 | **Thin `Makefile` wrapper** over scripts with the same verbs everywhere (`build test bench lint fmt fmt-check coverage contract ci`). | muscle memory across languages |
 | 3 | **Monorepo-first**: `packages/*` / `crates/*` / cabal project / go.work; always with a demo **internal-dependency pair**. | repo = unit of consistency, package = unit of reuse |
 | 4 | **Nix flake devShell** = system-dependency source of truth; the language-native lockfile owns language deps. direnv `.envrc`. | one toolchain pin shared by host/CI/containers |
 | 5 | **Two devcontainer flavors**: image-based default + `.devcontainer/nix/` (nix+direnv → flake shell). Both built in CI. | user choice; neither rots |
@@ -39,6 +39,16 @@ Changes to either canon require an ADR, like any other change here.
 | 11b | **Reproducibility** (Lamb & Zacchiroli, IEEE Software 2022): a build is reproducible when *all legitimate inputs*; toolchain versions, epoch, locale, lockfiles, runner environment; are recorded per run (`.buildinfo`) and replicated, not merely the command. Gate = double-build artifact-hash compare + input-record comparison. Python-family artifacts additionally forbid bytecode caches (`*.pyc`, `__pycache__`): a deterministic poisoned `.pyc` passes hash comparison (RB report 2026-03). Toolchains that embed timestamps by design run in report mode with the mismatch explained (ADR-0006). | reproducible, diagnosable, poisoning-resistant artifacts |
 | 11 | **Release**: CHANGELOG + tag; per-language publisher with provenance/attestation (release-plz / uv+trusted publishing / changesets / goreleaser / attested binaries). | reproducible, attributable artifacts |
 | 12 | **Forgejo adapter**: thin `.forgejo/workflows/*.yml` calling the same scripts. | self-hosted mirroring stays cheap because scripts are canonical |
+
+## Persisted state: the estate data envelope
+
+Every file a component writes as durable runtime state uses the estate
+data envelope (`{"fmt":"estate.data","ver":N,"kind":"<crate>.<purpose>",
+"updated_at":RFC3339,"data":{…}}`) with atomic writes, deterministic
+serialization, kind validation on load, and loud state loss. Normative
+rules and the reference implementation (clawdius-core `datafmt`):
+[docs/data-envelope.md](docs/data-envelope.md). New state files without
+the envelope are review blockers.
 
 ## Coverage tiers (informational defaults)
 
