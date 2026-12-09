@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 SPEC_CANON="${SPEC_CANON:-$HOME/dev/src/spec-standards}"
-ENG_CANON="${ENG_CANON:-/tmp/opencode/rollout/eng}"
+ENG_CANON="${ENG_CANON:-$HOME/dev/src/github.com/WyattAu/engineering-standards}"
 PATTERN_CANON="${PATTERN_CANON:-$HOME/dev/src/github.com/WyattAu/pattern-standards}"
 CONTEXT_CANON="${CONTEXT_CANON:-$HOME/dev/src/github.com/WyattAu/context-standards}"
 
