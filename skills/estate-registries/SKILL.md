@@ -12,6 +12,10 @@ Policy: `policy/EXTRACTION-POLICY.md` (EP-1..EP-8). Oracle: `./build.sh --check`
 
 ## Contracts
 
+- **Registries in this canon:** incidents, ontology, meta-graph, dod
+  (definition-of-done), lifecycle (cadences/TTLs), claims (inventory
+  v0), lint candidates. Each has one generator under `tools/`.
+
 - **Lessons → records, never prose (EP-5).** Add an entry to
   `tools/mk_incidents.py` (id, date, class ∈ config-single-source |
   tooling-reality | fleet-sync | target-hygiene, invariant, detection,
