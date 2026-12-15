@@ -4,7 +4,7 @@
 #        build.sh --check    verify pinned revs are current on origin/main (exit 1 = stale)
 set -euo pipefail
 cd "$(dirname "$0")"
-SPEC_CANON="${SPEC_CANON:-$HOME/dev/src/spec-standards}"
+SPEC_CANON="${SPEC_CANON:-$HOME/dev/src/github.com/WyattAu/spec-standards}"
 ENG_CANON="${ENG_CANON:-$HOME/dev/src/github.com/WyattAu/engineering-standards}"
 PATTERN_CANON="${PATTERN_CANON:-$HOME/dev/src/github.com/WyattAu/pattern-standards}"
 CONTEXT_CANON="${CONTEXT_CANON:-$HOME/dev/src/github.com/WyattAu/context-standards}"
@@ -52,7 +52,7 @@ SREV=$(pin "$SPEC_CANON"); EREV=$(pin "$ENG_CANON")
 cp "$SPEC_CANON/SPEC-CORE.md" "$SPEC_CANON/DOC-STYLE.md" skills/spec-standards/references/
 cp "$SPEC_CANON/scripts/doc-lint.sh" "$SPEC_CANON/scripts/spec-audit.py" skills/spec-standards/scripts/
 cp "$ENG_CANON/OMNI-CORE.md" "$ENG_CANON/DOC-STYLE.md" skills/engineering-standards/references/
-STANDARDS_CANON="${STANDARDS_CANON:-$HOME/dev/src/standards}"
+STANDARDS_CANON="${STANDARDS_CANON:-$HOME/dev/src/github.com/WyattAu/standards}"
 STDREV=$(pin "$STANDARDS_CANON")
 cp "$STANDARDS_CANON/standards/PRESENT.md" skills/present/references/
 cp "$STANDARDS_CANON/standards/AGENTSPEAK.md" skills/agentspeak/references/

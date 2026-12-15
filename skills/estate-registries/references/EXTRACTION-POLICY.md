@@ -64,6 +64,7 @@ remain heuristics; they are never promoted to canon by assertion.
 | `inv-tooling-reality` | Flags, packaging, and versions are tested against the real binary or artifact, never docs or release notes. | inc-r2mcp-flag-docs-drift, inc-ghidramcp-packaging-drift, inc-ghidra-version-casing, inc-gh-api-rate-limit-role-failure, inc-node24-enotconn-kit-runners, inc-gh-fork-pr-routing |
 | `inv-fleet-sync` | Fleet state changes flow through gated sync; no ungated pushes, no unmanaged drift. | inc-sys-save-bypass, inc-btrfs-invisible-windows, inc-hosting01-memory-pressure, inc-orphan-flock-runaway, inc-docker-ghost-endpoint-nas |
 | `inv-target-hygiene` | Build targets and volatile state live only in sanctioned locations. | inc-accessctl-cargo-target-abs-path, inc-tmpfs-target-reap, inc-lean-janitor-kill, inc-cargo-target-real-dir-regression |
+| `inv-envelope` | Durable state files carry the estate.data envelope; bare JSON state is a defect, and cost ledgers do not live in janitor-reaped locations. | inc-clawdius-bare-json-state, inc-cost-ledger-in-tmp |
 
 A rule joins this table only with incident citations, by ADR. The build
 fails if an incident cites an unregistered invariant.
