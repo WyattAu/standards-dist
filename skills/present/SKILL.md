@@ -13,8 +13,8 @@ license: Apache-2.0
 
 # wyattau-present
 
-Canon: [`WyattAu/standards`](https://github.com/WyattAu/standards)
-(standards/PRESENT.md); `references/` is a vendored projection
+Canon: [`standards/PRESENT.md`](https://github.com/WyattAu/standards/blob/main/standards/PRESENT.md);
+`references/` is a vendored projection
 (PROVENANCE.yml, SC-11).
 
 ## Decision rules

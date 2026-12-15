@@ -13,8 +13,8 @@ license: Apache-2.0
 
 # wyattau-agentspeak
 
-Canon: [`WyattAu/standards`](https://github.com/WyattAu/standards)
-(standards/AGENTSPEAK.md); `references/` is a vendored projection
+Canon: [`standards/AGENTSPEAK.md`](https://github.com/WyattAu/standards/blob/main/standards/AGENTSPEAK.md);
+`references/` is a vendored projection
 (PROVENANCE.yml, SC-11). Tightens wyattau-present for the agent case:
 context is the budget.
 
