@@ -1,0 +1,4 @@
+source: WyattAu/estate-registries
+rev: c4db536
+vendored: [references/EXTRACTION-POLICY.md, SKILL.md]
+rebuilt: "2026-12-15T21:23:08Z by build.sh"

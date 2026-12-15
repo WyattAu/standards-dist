@@ -83,4 +83,10 @@ cp "$STANDARDS_CANON/scripts/voice-lint.py" scripts/voice-lint.py
 mkdir -p skills/present/scripts
 cp "$STANDARDS_CANON/scripts/voice-lint.py" skills/present/scripts/voice-lint.py
 sed -i "s/^rev: .*/rev: $VLREV/; s/^rebuilt: .*/rebuilt: \"$(date -u +%Y-%m-%dT%H:%M:%SZ) by build.sh\"/" skills/present/PROVENANCE.yml
-echo "rebuilt projections (spec=$SREV eng=$EREV standards=$STDREV patterns=$PREV context=$CONTEXT_REV voice-lint=$VLREV)"
+REG_CANON="${REG_CANON:-$HOME/dev/src/github.com/WyattAu/estate-registries}"
+REGREV=$(pin "$REG_CANON")
+mkdir -p skills/estate-registries/references
+cp "$REG_CANON/policy/EXTRACTION-POLICY.md" skills/estate-registries/references/
+cp "$REG_CANON/skills/estate-registries/SKILL.md" skills/estate-registries/SKILL.md
+sed -i "s/^rev: .*/rev: $REGREV/; s/^rebuilt: .*/rebuilt: \"$(date -u +%Y-%m-%dT%H:%M:%SZ) by build.sh\"/" skills/estate-registries/PROVENANCE.yml
+echo "rebuilt projections (spec=$SREV eng=$EREV standards=$STDREV patterns=$PREV context=$CONTEXT_REV voice-lint=$VLREV registries=$REGREV)"
