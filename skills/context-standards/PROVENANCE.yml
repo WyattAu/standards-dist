@@ -1,4 +1,4 @@
 source: WyattAu/context-standards
 rev: 5d3218e
 vendored: [references/CONTEXT-CORE.md, references/routing-contract.md, references/artifact-formats.md, scripts/context-audit.py]
-rebuilt: "2026-12-18T22:41:38Z by build.sh"
+rebuilt: "2026-12-18T22:45:36Z by build.sh"
