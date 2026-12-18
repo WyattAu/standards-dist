@@ -169,6 +169,8 @@ run_lint() {  # $1 = command...; findings on stdout+stderr, rc: 0 clean, 124 tim
   timeout "${MD_TIMEOUT:-120}" "$@" 2>&1
 }
 EXTRA_FIND=""  # find-based SPEC discovery keeps built-in prunes only
+# markdownlint-cli is PINNED (2026-12-16): unpinned npx drift meant GitHub and
+# Forgejo linted with different rule sets (MD032/MD034 fired only on Forgejo).
 lint_one() {  # $@ = linter argv
   OUT=$(run_lint "$@"); rc=$?
   if [ $rc -eq 124 ]; then
@@ -181,8 +183,8 @@ if command -v markdownlint >/dev/null 2>&1; then
   if [ -f .markdownlint.json ]; then lint_one markdownlint "**/*.md" --config .markdownlint.json
   else lint_one markdownlint "**/*.md"; fi
 elif command -v npx >/dev/null 2>&1; then
-  if [ -f .markdownlint.json ]; then lint_one npx -y markdownlint-cli "**/*.md" --config .markdownlint.json
-  else lint_one npx -y markdownlint-cli "**/*.md"; fi
+  if [ -f .markdownlint.json ]; then lint_one npx -y markdownlint-cli@0.50.1 "**/*.md" --config .markdownlint.json
+  else lint_one npx -y markdownlint-cli@0.50.1 "**/*.md"; fi
 else
   skip "markdownlint not installed (nix devShell provides it; see flake.nix)"
 fi
