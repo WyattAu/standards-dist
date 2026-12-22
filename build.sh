@@ -89,4 +89,10 @@ mkdir -p skills/estate-registries/references
 cp "$REG_CANON/policy/EXTRACTION-POLICY.md" skills/estate-registries/references/
 cp "$REG_CANON/skills/estate-registries/SKILL.md" skills/estate-registries/SKILL.md
 sed -i "s/^rev: .*/rev: $REGREV/; s/^rebuilt: .*/rebuilt: \"$(date -u +%Y-%m-%dT%H:%M:%SZ) by build.sh\"/" skills/estate-registries/PROVENANCE.yml
-echo "rebuilt projections (spec=$SREV eng=$EREV standards=$STDREV patterns=$PREV context=$CONTEXT_REV voice-lint=$VLREV registries=$REGREV)"
+CONTRIB_CANON="${CONTRIB_CANON:-$HOME/dev/src/github.com/WyattAu/contribution-standards}"
+CONTRIBREV=$(pin "$CONTRIB_CANON")
+mkdir -p skills/contribution-standards/references
+cp "$CONTRIB_CANON/CONTRIBUTION-CORE.md" skills/contribution-standards/references/
+cp "$CONTRIB_CANON/skills/contribution-standards/SKILL.md" skills/contribution-standards/SKILL.md
+sed -i "s/^rev: .*/rev: $CONTRIBREV/; s/^rebuilt: .*/rebuilt: \"$(date -u +%Y-%m-%dT%H:%M:%SZ) by build.sh\"/" skills/contribution-standards/PROVENANCE.yml
+echo "rebuilt projections (spec=$SREV eng=$EREV standards=$STDREV patterns=$PREV context=$CONTEXT_REV voice-lint=$VLREV registries=$REGREV contribution=$CONTRIBREV)"

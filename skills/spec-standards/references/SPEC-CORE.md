@@ -1,6 +1,6 @@
 # SPEC-CORE: the WyattAu specification and documentation contract
 
-> **Status: CURRENT (v1.1.0, 2026-10-31).** Normative and living: changes
+> **Status: CURRENT (v1.2.0, 2026-12-21).** Normative and living: changes
 > require an ADR in `docs/adr/` and a version bump in the header plus
 > `CHANGELOG.md`. Cited by gates as `SPEC-CORE §N`.
 
@@ -43,6 +43,7 @@ corrected by moving the artifact to its owner and leaving a pointer.
 | SC-9 | **Gates are mechanical and local-first.** `scripts/*` do the work; CI mirrors exactly those scripts (OMNI-CORE 1). Every gate in §9 runs from a shell with no secrets and no CI-only steps. | Local green implies CI green; anything else trains agents to bypass the gate. |
 | SC-10 | **llms.txt is the projection, gated.** Where required (§8) `llms.txt` exists, contains no placeholders, mirrors truth-table links, and is regenerated when spec files change. | Invariant 11i applied to specs: every agent reads the same contract. |
 | SC-11 | **Projection freshness**: packaged projections of this canon (agent skills, MCP servers, doc sites) declare their source rev, are rebuilt by CI from this repo, and a stale projection fails this repo's gate; projections reference and never fork (pairs with engineering-standards OMNI-CORE 11p). | llms.txt (SC-10) proved the pattern; skills and MCP multiply the drift surfaces, so staleness must fail loudly, not silently. |
+| SC-12 | **Roadmap documents are projections.** A roadmap lists milestones, each pointing at its source (plan-ledger entry, issue, or spec REQ); statuses come from the §5 lifecycle stamps; an item that points nowhere is deleted. | A roadmap that is the only home of a plan is a second ledger that drifts; projections cannot drift silently. |
 
 ## §3 Truth table
 
@@ -198,3 +199,19 @@ CI consumes only these scripts
    `main` fails this repository's gate.
 3. Projections reference; they never fork. Repair is always: fix the
    canon, rebuild the projection.
+
+## §12 Roadmap documents
+
+1. A `ROADMAP.md` is a projection, never the source of truth. Each item
+   points at a plan-ledger entry, an issue, or a spec REQ; the roadmap
+   restates no status that its source does not carry.
+2. Item shape: `| <id> | <title> | <status> | <target> | <owner> | <link> |`,
+   where status is one of the §5 lifecycle stamps and target is an ISO date
+   or `unplanned`.
+3. An item whose source link is dead is deleted, not annotated.
+4. A roadmap is informative unless the repo's truth table (§3) names one
+   normative; a normative roadmap follows the §5 stamp rules.
+5. Dated claims and predictions inside a roadmap are scored only at gates,
+   never mid-sprint (§5 rule 4).
+6. Regeneration is part of any change to an item's source; a roadmap that
+   disagrees with its ledger fails review until a gate exists.

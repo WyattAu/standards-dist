@@ -60,6 +60,7 @@ its gate. The MCP `standards_route` tool is generated from this table.
 | engineering-standards | OMNI-CORE.md + scripts/ | `scripts/tier-route.py --traits` (fact router) | estate-audit + check-* library |
 | standards (L0) | STANDARDS-CORE.md + standards/* | voice-lint (prose register) | standards-audit.py |
 | context-standards | CONTEXT-CORE.md (this file) | this canon is the routing standard | voice-lint + skill_audit + context-audit |
+| estate-registries | EXTRACTION-POLICY.md + registry aggregates | none (registry reads are direct: ontology, incidents, published map) | `./build.sh --check` (hourly sys-check) |
 
 Fact routers (spec, engineering) answer from repo facts and are
 keyword-hinted, not auto-run, when the task carries no repo path.

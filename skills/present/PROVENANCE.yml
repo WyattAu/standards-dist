@@ -1,4 +1,4 @@
 source: WyattAu/standards
-rev: 569fbb3
+rev: 2cd78a2
 vendored: [references/PRESENT.md, scripts/voice-lint.py]
-rebuilt: "2026-12-19T23:13:14Z by build.sh"
+rebuilt: "2026-12-22T11:55:16Z by build.sh"

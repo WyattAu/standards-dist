@@ -1,4 +1,13 @@
-# EP: Extraction policy — when the estate deduplicates, and when it must not
+---
+doc-format: v1
+kind: policy
+id: POLICY-EP
+status: accepted
+version: 1
+oracle: tools/validate.py
+owner: Wyatt Au
+---
+# EP: Extraction policy: when the estate deduplicates, and when it must not
 
 > **Status: CURRENT (2026-12-15, ADR-0001).**
 > **Version: v1.0.0.** Ratified with the registry layer; invariant set
@@ -14,7 +23,7 @@ The ideal terminates at a fixed point, not at zero: a system where every
 artifact is a generator, generated, an axiom (chosen), or an observation
 (measured). Three things are not extractable: the stopping rule itself
 (the regress of rules ends in judgment), semantic identity ("is this the
-same concept?" is undecidable — Rice), and the live present (the map
+same concept?" is undecidable (Rice, and the live present (the map
 always lags the territory). This policy governs everything short of those.
 
 ## EP-1 The fixed point
@@ -27,10 +36,10 @@ cited). Anything else is a redundancy candidate.
 
 The invariant is not "no redundancy". Every repetition is either:
 
-1. **derived-and-verified** — one source plus a mechanical drift check
+1. **derived-and-verified**: one source plus a mechanical drift check
    (standards-dist projections, SC-11 pins, estate.data kind validation),
    or
-2. **declared-and-justified** — a visible decision naming its reason
+2. **declared-and-justified**: a visible decision naming its reason
    (caches, backups, CI mirrors of canonical scripts).
 
 Unmanaged repetition is a defect, not style.
@@ -47,7 +56,7 @@ incident data.
 | Rule violated by ≥1 recorded incident | candidate invariant; ratify via ADR citing the incident record |
 | The same lesson narrated twice | incident record, never prose (EP-5) |
 | A dependency cycle is unavoidable | stratify it (pin, tier, gate) or declare the fixed point explicitly |
-| Variation is NOT yet understood | tolerate duplication — a wrong abstraction is worse than repetition |
+| Variation is NOT yet understood | tolerate duplication: a wrong abstraction is worse than repetition |
 
 ## EP-4 Invariants are earned, not proposed
 
