@@ -1,17 +1,14 @@
 ---
 name: wyattau-contribution
 description: |
-  Upstream contribution doctrine for the WyattAu estate: the commitment
-  ladder (R0 diagnosis comment through R3 code PR), the Tier-1
-  human-oversight gate (agent prepares, operator sends), repro
-  discipline (tag-exact versions, before/after matrix), the root-cause
-  ladder, upstream conformance (CONTRIBUTING.md first, local gates),
-  reputation rules, fork hygiene, and closure. Use when filing issues
-  or PRs on repositories outside github.com/WyattAu, responding to
-  upstream maintainer feedback, deciding whether to escalate an issue
-  into a PR, or recording an upstream rejection. Does not: estate-
-  internal API review (api-review), skill authoring (estate-skill-
-  forge), incident mechanics (estate-registries).
+  Upstream contribution doctrine: commitment ladder (R0 to R3), Tier-1
+  oversight gate (operator sends), tag-exact repro with a before/after
+  matrix, root-cause ladder, CONTRIBUTING.md conformance, reputation,
+  fork hygiene, closure. Use when filing issues or PRs on repos outside
+  github.com/WyattAu, replying to maintainers, escalating an issue to a
+  PR, or recording a rejection. Does not: estate API review
+  (api-review), skill authoring (estate-skill-forge), incident mechanics
+  (estate-registries).
 ---
 
 # wyattau-contribution
