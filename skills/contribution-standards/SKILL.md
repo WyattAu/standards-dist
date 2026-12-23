@@ -36,15 +36,68 @@ rules.
    records the same day. Never argue. Merged or diagnosis-accepted or
    closed-with-lesson or withdrawn: exactly one ending per engagement.
 
-## The gate you must not skip
+## Rung selection
 
-Read the upstream CONTRIBUTING.md before writing anything (REQ-C5).
-Quinn's says agent-authored changes are not accepted; quinn#2992 was
-closed for exactly that. The canon exists so the estate pays that
-lesson once.
+| Rung | Act | Evidence floor | Default when |
+|---|---|---|---|
+| R0 | diagnosis comment | verified local repro | you can explain it but have no patch |
+| R1 | issue | minimal repro + version matrix | no existing thread covers it |
+| R2 | docs PR | local conformance gates green | the fix is documentation |
+| R3 | code PR | before/after matrix + upstream gates | a lower rung got a signal |
+
+Prefer the lowest rung that resolves the problem. Silence is not a
+signal: escalate only after a maintainer reply, a label, or a merged
+lower-rung change, and cite it in the ledger `escalation` field.
+
+## Tier check before any public text
+
+- **Tier-1**: 3k+ stars, or governance the estate depends on. The
+  operator approves the exact final text and patch, and sends it.
+  Ledger: `operator-approved <date>`.
+- **Tier-2**: everything else. The agent files it; the operator
+  reviews in-session. Ledger: `agent-filed, reviewed <date>`.
+
+The gate covers PR bodies, issue bodies and comments. Local branches
+and experiments are unrestricted. A Tier-1 row without an oversight
+mark fails `scripts/check-canon.py` regardless of the merge outcome.
+
+## Evidence before text
+
+Reproduce on the exact released version in a standalone crate, not on
+a tag checkout. Pin `=x.y.z` when patching: cargo silently ignores
+`[patch.crates-io]` entries whose version does not satisfy the
+requirement. Publish the matrix (failing config, working config, one
+line of output each) plus OS, runtime, versions and date. An
+unreproducible claim is noise the maintainer pays for.
+
+## One thread, one mechanism
+
+One PR, one mechanism, one test. Never bundle unrelated fixes. Never
+re-litigate a closed thread without a new mechanism and new evidence.
+Preserve upstream authorship for derived work. The account is the
+estate's: force-push only the estate's own PR branch on the estate
+fork, never a shared checkout.
+
+## Endings
+
+Exactly one per engagement: **merged**, **diagnosis accepted**,
+**closed-with-lesson** (incident recorded), or **withdrawn**. Watch
+upstream CI until every check is green or a maintainer says stop; a
+red PR nobody watches is reputational debt. On rejection, record the
+incident the same day and update the canon if the lesson is general.
+
+## Before you write anything
+
+1. Read upstream's CONTRIBUTING.md (REQ-C5). If it rejects agent
+   authorship, the operator is the sender, full stop.
+2. Confirm the rung from the evidence, not from enthusiasm.
+3. Open or update the ledger row: repo, rung, artifact, oversight,
+   status, evidence path.
+4. Only then produce text, and only the text the rung allows.
 
 ## Ledger
 
-Live engagement state: `docs/UPSTREAM-LEDGER.md` in the canon repo.
-`scripts/check-canon.py` is the mechanical gate (REQ resolution,
-ledger schema, Tier-1 oversight).
+`docs/UPSTREAM-LEDGER.md`, one table, one row per engagement.
+`scripts/check-canon.py` enforces REQ resolution, the column set,
+Tier-1 oversight marks, and the closure status set. Fill the row
+before the act, not after it.
