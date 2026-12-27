@@ -139,7 +139,10 @@ fi
 # --- 6. REQ cross-check (SPEC-CORE §4): advisory ------------------------
 if [ "$TIER" = "s" ] || [ "$REQ_CHECK" -eq 1 ]; then
   SPECS=$(find . -name 'SPEC*.md' -not -path './.git/*' -not -path '*/node_modules/*' -not -path '*/vendor/*' -not -path '*/dist/*' $EXTRA_FIND 2>/dev/null || true)
-  SPEC_REQS=$(grep -rhoE 'REQ-[A-Z][A-Z0-9]*-[0-9]{3}' $SPECS 2>/dev/null | sort -u || true)
+  # Fenced blocks and inline code spans are stripped first: a REQ id quoted
+  # as an example is a definition, not a requirement (voice-lint precedent;
+  # REQ-WIRE-001 false positive, 2026-12-27).
+  SPEC_REQS=$(for f in $SPECS; do awk '/^```/{infence=!infence;next} !infence' "$f" 2>/dev/null | sed -E 's/`[^`]*`//g'; done | grep -hoE 'REQ-[A-Z][A-Z0-9]*-[0-9]{3}' | sort -u || true)
   CODE_REQS=$(grep -rhoE 'REQ-[A-Z][A-Z0-9]*-[0-9]{3}' \
     --include='*.py' --include='*.rs' --include='*.sh' --include='*.hs' \
     --include='*.lean' --include='*.ts' --include='*.go' --include='*.c' \
