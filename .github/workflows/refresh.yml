@@ -1,0 +1,43 @@
+name: refresh
+permissions:
+  contents: write
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - name: Clone canon checkouts (shallow)
+        run: |
+          mkdir -p "$RUNNER_TEMP/canons"
+          for repo in spec-standards engineering-standards pattern-standards context-standards standards; do
+            git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/WyattAu/$repo" "$RUNNER_TEMP/canons/$repo"
+          done
+          for repo in estate-registries seo-standards; do
+            git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/WyattAu/$repo" "$RUNNER_TEMP/canons/$repo" || echo "skip $repo"
+          done
+      - name: Rebuild projections
+        id: build
+        run: |
+          export SPEC_CANON="$RUNNER_TEMP/canons/spec-standards"
+          export ENG_CANON="$RUNNER_TEMP/canons/engineering-standards"
+          export PATTERN_CANON="$RUNNER_TEMP/canons/pattern-standards"
+          export CONTEXT_CANON="$RUNNER_TEMP/canons/context-standards"
+          export STANDARDS_CANON="$RUNNER_TEMP/canons/standards"
+          ./build.sh
+        continue-on-error: false
+      - name: Commit and push if changed
+        run: |
+          git config user.name "standards-refresh-bot"
+          git config user.email "wyatt@users.noreply.github.com"
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "projections already current"
+            exit 0
+          fi
+          git add -A
+          git commit -m "rebuild: projections from canon (scheduled refresh)"
+          git push
