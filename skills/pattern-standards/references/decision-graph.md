@@ -74,6 +74,10 @@ parsed by `scripts/route.py`; format drift breaks the router
 | N29 | Release rehearsal |
 | N30 | Outbound calls & time budgets |
 | N31 | Dataset publishing |
+| N32 | Durable state placement |
+| N33 | Regenerable resource bounding |
+| N34 | Wire / format compatibility |
+| N35 | Evidence freshness & paired remediation |
 
 ## Node blocks
 
@@ -262,6 +266,30 @@ K: dataset, publish, expectation, freshness, data contract, table release
 M: P110
 A: publishing from streams or outboxes -> T32; scheduled compute behind the dataset -> P105, P56; feeding models -> P111; PII-bearing datasets -> P4, P43, N25; cost-heavy queries -> P119
 R: publishing without expectation tests; silent schema drift past the gate; freshness SLOs nobody measures; notebooks shipped as contracts
+
+### N32 · Durable state placement
+K: durable, state, envelope, tmpfs, janitor, reaped, snapshot, pin, retention, derived, artifact, vcs, tracked, bare, json, versioned, canon
+M: T28, P83, P19; durable state files carry a versioned, kind-checked envelope (estate.data v1: fmt/ver/kind/updated_at); derived aggregates are regenerated from a generator, never hand-edited, and the source of truth is VCS-tracked
+A: tamper-evidence chains -> P83 with append-only entries; derived canon artifacts -> T28 content identity plus a regeneration gate; state placement -> sanctioned durable volumes only; snapshot rotation -> retain the pins the restore runbook names
+R: bare JSON state without an envelope; janitor-reaped or tmpfs homes for durable state; narrative state instead of records; pruning the pins a runbook depends on; hand-edited generated aggregates
+
+### N33 · Regenerable resource bounding
+K: cache, prune, quota, bound, gc, reclamation, regenerable, disk, enospc, capacity, eviction, ttl, margin
+M: P44, P100, P94
+A: every regenerable store carries an explicit bound (quota, TTL, or self-pruning); reclamation -> the runtime's own GC path, never external rm on a live store; capacity -> numeric alarm line below exhaustion; the reaper itself -> supervised
+R: unbounded caches; deleting live store internals by hand; waiting for 100% to alert; bounding without a monitored margin
+
+### N34 · Wire / format compatibility
+K: wire, format, layout, discriminant, field, width, schema, compatibility, reader, deserialization, abi, pinned, migration, contract, compat
+M: P71, P57, T40
+A: layout or schema change -> compatibility audit against every live reader before release; generated bindings -> pinned schema, regenerate with a diff gate; new variants -> additive-first, old readers must stay decodable; cross-language consumers -> consumer contract tests in CI
+R: schema evolution by hope; regenerated bindings merged without a compat diff; silent discriminant or field-width changes; breaking a pinned schema to save a release
+
+### N35 · Evidence freshness & paired remediation
+K: freshness, stale, artifact, diagnostic, backup, sync, completion, exit, code, content, alert, remediation, paired, verification, verify
+M: P21, T28, P94
+A: interpret a diagnostic -> verify artifact freshness first (mtime, build id, or content identity); backup or sync completion -> proven by target content, never exit code; every alert gate -> paired prevention and remediation loops
+R: exit code as completion proof; stale artifacts read as evidence; detection without a remediation path; freshness asserted from process lists
 
 ## Worked chains
 

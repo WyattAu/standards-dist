@@ -266,5 +266,221 @@
   "expect": [
    "N03"
   ]
+ },
+ {
+  "task": "an agent authored and pushed a PR to an external repo with no human approval diff",
+  "expect": [
+   "N05"
+  ]
+ },
+ {
+  "task": "the test suite property model mirrored the implementation bug and passed exhaustively",
+  "expect": [
+   "N22"
+  ]
+ },
+ {
+  "task": "a benchmark gate passed while exercising zero tests",
+  "expect": [
+   "N22"
+  ]
+ },
+ {
+  "task": "the test corpus had no semi-transparent case so a premultiply defect passed",
+  "expect": [
+   "N22"
+  ]
+ },
+ {
+  "task": "two processes committed to a shared checkout and one writer expected a stale hash",
+  "expect": [
+   "N02"
+  ]
+ },
+ {
+  "task": "parallel registration passes read-modify-write the same manifest and duplicated a key",
+  "expect": [
+   "N02"
+  ]
+ },
+ {
+  "task": "a retried multi-master write produced two completions for one logical operation across replicas",
+  "expect": [
+   "N16"
+  ]
+ },
+ {
+  "task": "a lifo ready queue starved an older queued task indefinitely",
+  "expect": [
+   "N08"
+  ]
+ },
+ {
+  "task": "a background lane died and nothing noticed because liveness was inferred from repo activity",
+  "expect": [
+   "N08"
+  ]
+ },
+ {
+  "task": "a detached background job finished but nobody checked a completion marker",
+  "expect": [
+   "N08"
+  ]
+ },
+ {
+  "task": "a background worker pool job was declared live by a pgrep count that matched unrelated processes",
+  "expect": [
+   "N08"
+  ]
+ },
+ {
+  "task": "an orphaned background flock job ran away and no watchdog stopped it",
+  "expect": [
+   "N08"
+  ]
+ },
+ {
+  "task": "a large build on a shared serving host must check headroom first or the host dies",
+  "expect": [
+   "N28"
+  ]
+ },
+ {
+  "task": "the host oom killed the serving vm because guest budgets ignored actual usage",
+  "expect": [
+   "N28"
+  ]
+ },
+ {
+  "task": "size the serving host so an oom cascade degrades it instead of killing every service",
+  "expect": [
+   "N28"
+  ]
+ },
+ {
+  "task": "make the serving forge degrade instead of hitting enospc and shed regenerable load first",
+  "expect": [
+   "N28"
+  ]
+ },
+ {
+  "task": "bound the regenerable cache with a quota so the serving pool sheds it before it dies",
+  "expect": [
+   "N33"
+  ]
+ },
+ {
+  "task": "the serving forge died again because its watcher watched absolute free space not the degrade trend",
+  "expect": [
+   "N28"
+  ]
+ },
+ {
+  "task": "a ci wave shed no load and the serving pool died; check headroom before heavy jobs",
+  "expect": [
+   "N28"
+  ]
+ },
+ {
+  "task": "when gh minutes run out ci must degrade to a fallback lane and keep serving",
+  "expect": [
+   "N28"
+  ]
+ },
+ {
+  "task": "zfs mirror went unhealthy and no alert or metric asserted component health",
+  "expect": [
+   "N11"
+  ]
+ },
+ {
+  "task": "a shipped metric counter was never observed incrementing so zeros looked like health",
+  "expect": [
+   "N11"
+  ]
+ },
+ {
+  "task": "ops ran under a silently flipped gh keyring identity",
+  "expect": [
+   "N27"
+  ]
+ },
+ {
+  "task": "a self-hosted runner needed standing global git credentials to reach private repos",
+  "expect": [
+   "N27"
+  ]
+ },
+ {
+  "task": "the outbound third-party api call hit a rate limit and the role had no retry or alternate client path",
+  "expect": [
+   "N07"
+  ]
+ },
+ {
+  "task": "pinning a kit release without a contract check: the public schema and workflow inputs predated the api surface",
+  "expect": [
+   "N23"
+  ]
+ },
+ {
+  "task": "adding required trait methods to the public engine contract broke implementors; audit the api contract before release",
+  "expect": [
+   "N23"
+  ]
+ },
+ {
+  "task": "store durable agent state as bare json in a janitor-reaped tmp dir",
+  "expect": [
+   "N32"
+  ]
+ },
+ {
+  "task": "an auto-snapshot job pruned the pins the restore runbook needs",
+  "expect": [
+   "N32"
+  ]
+ },
+ {
+  "task": "a fetch cache grew without bound until the disk filled",
+  "expect": [
+   "N33"
+  ]
+ },
+ {
+  "task": "reclaim docker layer space with rm instead of the runtime gc",
+  "expect": [
+   "N33"
+  ]
+ },
+ {
+  "task": "a wire layout added an op discriminant and old readers deserialized garbage",
+  "expect": [
+   "N34"
+  ]
+ },
+ {
+  "task": "a schema regeneration changed field widths and the token layout no longer matches the reader",
+  "expect": [
+   "N34"
+  ]
+ },
+ {
+  "task": "a diagnostic was interpreted from a stale binary nobody checked for freshness",
+  "expect": [
+   "N35"
+  ]
+ },
+ {
+  "task": "a backup sync exited zero but the target never received the data",
+  "expect": [
+   "N35"
+  ]
+ },
+ {
+  "task": "an alert fired with detection but no remediation loop behind it",
+  "expect": [
+   "N35"
+  ]
  }
 ]

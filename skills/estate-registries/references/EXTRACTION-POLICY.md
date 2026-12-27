@@ -74,6 +74,7 @@ remain heuristics; they are never promoted to canon by assertion.
 | `inv-fleet-sync` | Fleet state changes flow through gated sync; no ungated pushes, no unmanaged drift. | inc-sys-save-bypass, inc-btrfs-invisible-windows, inc-hosting01-memory-pressure, inc-orphan-flock-runaway, inc-docker-ghost-endpoint-nas |
 | `inv-target-hygiene` | Build targets and volatile state live only in sanctioned locations. | inc-accessctl-cargo-target-abs-path, inc-tmpfs-target-reap, inc-lean-janitor-kill, inc-cargo-target-real-dir-regression |
 | `inv-envelope` | Durable state files carry the estate.data envelope; bare JSON state is a defect, and cost ledgers do not live in janitor-reaped locations. | inc-clawdius-bare-json-state, inc-cost-ledger-in-tmp |
+| `inv-money-path` | Payment/money-path controls attest inputs (never self-derive verified values), fail closed on dependency failure, carry explicit timeouts, and bound security-relevant in-memory state. | inc-x402-verify-amount-self-compare, inc-x402-settle-payload-divergence, inc-x402-payer-spoof-budget, inc-x402-health-never-written, inc-x402-no-outbound-timeout |
 
 A rule joins this table only with incident citations, by ADR. The build
 fails if an incident cites an unregistered invariant.

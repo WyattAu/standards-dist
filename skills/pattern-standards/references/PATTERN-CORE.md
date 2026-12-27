@@ -164,6 +164,10 @@ obey its REFUSE edges. Full algorithm and edges:
 | N29 | Release rehearsal | P98 |
 | N30 | Outbound calls & time budgets | P103 |
 | N31 | Dataset publishing | P110 |
+| N32 | Durable state placement | P83 |
+| N33 | Regenerable resource bounding | P100 |
+| N34 | Wire / format compatibility | P71 |
+| N35 | Evidence freshness & paired remediation | P94 |
 
 Two nodes apply to one task: union the MANDATORY sets and answer both
 ASK chains. Unknown ASK predicate: ask the user; never guess.
