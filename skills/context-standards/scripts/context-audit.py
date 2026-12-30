@@ -40,10 +40,10 @@ DEFAULT_ROOTS = [
     "~/dev/src/github.com/WyattAu/context-standards",
     "~/dev/src/github.com/WyattAu/pattern-standards",
     "~/dev/src/github.com/WyattAu/seo-standards",
-    "~/dev/src/spec-standards",
+    "~/dev/src/github.com/WyattAu/spec-standards",
     "~/dev/src/github.com/WyattAu/engineering-standards",
     "~/dev/src/github.com/WyattAu/accessctl",
-    "~/dev/src/standards",
+    "~/dev/src/github.com/WyattAu/standards",
     "~/.local/share/standards-dist",
 ]
 
