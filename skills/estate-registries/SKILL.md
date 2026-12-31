@@ -1,12 +1,12 @@
 ---
 name: estate-registries
-description: Estate registry canon — record incidents instead of prose lessons, resolve canonical estate terms via the ontology, query the estate meta-graph instead of re-deriving estate facts, triage concept-lint candidates, and apply the extraction policy (EP rules). Use when capturing a lesson, failure, or post-mortem; naming or defining an estate concept; deciding whether to extract or deduplicate; answering "where is X defined"; or working in WyattAu/estate-registries.
+description: Estate registry canon - record incidents instead of prose lessons, resolve canonical estate terms via the ontology, query the estate meta-graph instead of re-deriving estate facts, triage concept-lint candidates, and apply the extraction policy (EP rules). Use when capturing a lesson, failure, or post-mortem; naming or defining an estate concept; deciding whether to extract or deduplicate; answering "where is X defined"; or working in WyattAu/estate-registries.
 ---
 
 # estate-registries
 
 Canon repo: `~/dev/src/github.com/WyattAu/estate-registries` (may be absent
-on non-workstation hosts — then only record-keeping duties that need it are
+on non-workstation hosts - then only record-keeping duties that need it are
 skipped; term/graph contracts still apply to canon copies).
 Policy: `policy/EXTRACTION-POLICY.md` (EP-1..EP-8). Oracle: `./build.sh --check`.
 
