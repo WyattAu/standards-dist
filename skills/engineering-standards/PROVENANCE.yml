@@ -1,4 +1,4 @@
 source: WyattAu/engineering-standards
-rev: bbba517
+rev: 139f551
 vendored: [references/OMNI-CORE.md, references/DOC-STYLE.md]
-rebuilt: "2026-12-31T14:43:25Z by build.sh"
+rebuilt: "2026-12-31T16:13:26Z by build.sh"
